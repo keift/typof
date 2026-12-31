@@ -1,4 +1,4 @@
-import { typof, string } from '../src/main';
+import { typof, string, object, array } from '../src/main';
 
 if (string(typof('')) !== '["string"]') {
   throw new Error(`❌ Error: ${string(typof(''))}`);
@@ -54,6 +54,25 @@ if (string(typof('["test"]')) !== '["string","array"]') {
 
 if (string(typof(['test'])) !== '["array"]') {
   throw new Error(`❌ Error: ${string(typof(['test']))}`);
+}
+
+const object_text = '\uFEFF{"key":"value"}';
+const array_text = '\u00A0["test"]\u00A0';
+
+if (string(typof(object_text)) !== '["string","object"]' || JSON.stringify(object(object_text)) !== '{"key":"value"}') {
+  throw new Error('Expected an object after a leading byte order mark');
+}
+
+if (string(typof(array_text)) !== '["string","array"]' || JSON.stringify(array(array_text)) !== '["test"]') {
+  throw new Error('Expected an array surrounded by non-breaking spaces');
+}
+
+if (array(object_text) !== object_text || object(array_text) !== array_text) {
+  throw new Error('Expected mismatched JSON to be returned unchanged');
+}
+
+if (object('null') !== 'null' || array('[1,]') !== '[1,]') {
+  throw new Error('Expected primitive or malformed JSON to be returned unchanged');
 }
 
 if (string(typof('null')) !== '["string","null"]') {

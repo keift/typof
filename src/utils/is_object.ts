@@ -1,17 +1,15 @@
-export const is_object = (value: unknown) => {
-  if (typeof value === 'object' && value !== null) {
-    return true;
+export const is_object = (value: unknown) => typeof value === 'object' && value !== null;
+
+export const parse_object = (value: unknown) => {
+  if (typeof value !== 'string') {
+    return undefined;
   }
 
-  if (typeof value === 'string') {
-    try {
-      const parsed = JSON.parse(value) as unknown;
+  try {
+    const parsed = JSON.parse(value.trim()) as unknown;
 
-      return typeof parsed === 'object' && parsed !== null;
-    } catch {
-      return false;
-    }
+    return is_object(parsed) ? parsed : undefined;
+  } catch {
+    return undefined;
   }
-
-  return false;
 };

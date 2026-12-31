@@ -1,5 +1,5 @@
 import { is_iso_date } from './is_iso_date';
-import { is_object } from './is_object';
+import { is_object, parse_object } from './is_object';
 
 import type { Types } from '../types/types';
 import type { UnknownObject } from '../types/unknown_object';
@@ -40,12 +40,10 @@ export const typof = (value: unknown): Types[] => {
       types.push('date');
     }
 
-    if (is_object(value) && !Array.isArray(JSON.parse(value))) {
-      types.push('object');
-    }
+    const parsed = parse_object(value);
 
-    if (is_object(value) && Array.isArray(JSON.parse(value))) {
-      types.push('array');
+    if (parsed !== undefined) {
+      types.push(Array.isArray(parsed) ? 'array' : 'object');
     }
 
     if (value === 'null') {
@@ -117,15 +115,15 @@ export const boolean = <Value>(value: Value): boolean | Value => {
 export const date = <Value>(value: Value): Date | Value => (typof(value).includes('date') ? new Date(value as string) : value);
 
 export const object = <Value>(value: Value): UnknownObject | Value => {
-  const types = typof(value);
+  const parsed = parse_object(value);
 
-  return types.includes('object') && types.includes('string') ? (JSON.parse(value as string) as UnknownObject) : value;
+  return parsed !== undefined && !Array.isArray(parsed) ? (parsed as UnknownObject) : value;
 };
 
 export const array = <Value>(value: Value): unknown[] | Value => {
-  const types = typof(value);
+  const parsed = parse_object(value);
 
-  return types.includes('array') && types.includes('string') ? (JSON.parse(value as string) as unknown[]) : value;
+  return Array.isArray(parsed) ? parsed : value;
 };
 
 export const _null = <Value>(value: Value): null | Value => (typof(value).includes('null') ? null : value);
