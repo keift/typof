@@ -12,27 +12,16 @@
   <img src="https://img.shields.io/npm/unpacked-size/typof?label=size&color=00bc7d"/>
 </div>
 
-## Contents
-
-- [About](#about)
-- [Features](#features)
-- [Installation](#installation)
-- [Documentation](#documentation)
-  - [Tree](#tree)
-  - [Import](#import)
-  - [Methods](#methods)
-  - [Types](#types)
-
 ## About
 
 Infer types.
 
 ## Features
 
-- Infers multiple types
-- Infers integer and float types
-- Infers the type from a string
-- There are simple type converters
+- Infers multiple types.
+- Infers integer and float types.
+- Infers the type from a string.
+- There are simple type converters.
 
 ## Installation
 
