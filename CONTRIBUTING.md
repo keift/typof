@@ -2,6 +2,12 @@
 
 This guide outlines how to contribute to this project.
 
+## Contents
+
+- [Commits](#commits)
+  - [Format](#format)
+  - [Rules](#rules)
+
 ## Commits
 
 Commits must follow specific formats and rules.
