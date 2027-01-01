@@ -119,13 +119,13 @@ export const date = <Value>(value: Value): Date | Value => (typof(value).include
 export const object = <Value>(value: Value): UnknownObject | Value => {
   const types = typof(value);
 
-  return types.includes('object') && types.includes('string') ? (JSON.parse(value as string) as UnknownObject) : value;
+  return types.includes('object') && types.includes('string') ? (JSON.parse((value as string).trim()) as UnknownObject) : value;
 };
 
 export const array = <Value>(value: Value): unknown[] | Value => {
   const types = typof(value);
 
-  return types.includes('array') && types.includes('string') ? (JSON.parse(value as string) as unknown[]) : value;
+  return types.includes('array') && types.includes('string') ? (JSON.parse((value as string).trim()) as unknown[]) : value;
 };
 
 export const _null = <Value>(value: Value): null | Value => (typof(value).includes('null') ? null : value);
