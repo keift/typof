@@ -4,7 +4,7 @@ This guide outlines how to contribute to this project.
 
 ## Commits
 
-Commits must follow specific patterns.
+Commits must follow specific formats and rules.
 
 ### Format
 
