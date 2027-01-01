@@ -9,6 +9,7 @@
 /CONTRIBUTING.md
 /eslint.config.ts
 /node_modules
+/scripts
 /src
 /tests
 /tsconfig.json
